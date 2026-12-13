@@ -49,16 +49,52 @@ def list_all():
 
 
 def delete(note_id):
-    notes = [n for n in load() if n["id"] != int(note_id)]
-    save(notes)
+    notes = load()
+    kept = [n for n in notes if n["id"] != int(note_id)]
+    if len(kept) == len(notes):
+        print("not bulunamadi")
+        return
+    save(kept)
     print("silindi")
+
+
+def edit(note_id, text, tags=None):
+    notes = load()
+    target = None
+    for n in notes:
+        if n["id"] == int(note_id):
+            target = n
+            break
+    if target is None:
+        print("not bulunamadi")
+        return
+    target["text"] = text
+    if tags is not None:
+        target["tags"] = [t.strip() for t in tags.split(",") if t.strip()]
+    save(notes)
+    print("guncellendi")
+
+
+def stats():
+    notes = load()
+    tags = {}
+    for n in notes:
+        for t in n["tags"]:
+            tags[t] = tags.get(t, 0) + 1
+    print(f"toplam not: {len(notes)}")
+    if tags:
+        print("etiketler:")
+        for t, c in sorted(tags.items(), key=lambda kv: -kv[1]):
+            print(f"  #{t}: {c}")
 
 
 USAGE = """kullanim:
   cli-notes add "not metni" --tags is,ofis
   cli-notes search anahtar
   cli-notes list
+  cli-notes edit <id> "yeni metin" [--tags yeni,etiketler]
   cli-notes delete <id>
+  cli-notes stats
 """
 
 
@@ -79,8 +115,17 @@ def main():
         search(" ".join(args[1:]))
     elif cmd == "list":
         list_all()
+    elif cmd == "edit" and len(args) >= 3:
+        tags = None
+        if "--tags" in args:
+            i = args.index("--tags")
+            tags = args[i + 1]
+            args = args[:i] + args[i + 2:]
+        edit(args[1], " ".join(args[2:]), tags)
     elif cmd == "delete" and len(args) == 2:
         delete(args[1])
+    elif cmd == "stats":
+        stats()
     else:
         print(USAGE)
 
