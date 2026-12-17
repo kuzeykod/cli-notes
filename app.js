@@ -151,7 +151,7 @@ document.querySelectorAll('.tab').forEach(button => button.addEventListener('cli
 search.addEventListener('input', () => {
   const value = search.value;
   if (!value.trim() && !location.hash.startsWith('#search/')) return;
-  const target = value.trim() ? `#search/${encodeURIComponent(value)}` : location.pathname + location.search;
+  const target = location.origin + location.pathname + location.search + (value.trim() ? `#search/${encodeURIComponent(value)}` : '');
   if (value.trim() && !location.hash.startsWith('#search/')) history.pushState(null, '', target);
   else history.replaceState(null, '', target);
   renderRoute(false);
