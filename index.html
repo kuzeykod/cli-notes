@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f5">
+  <title>pocket — İyi uygulamalar, iyi günler</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg"><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol><symbol id="i-apps" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12h8M12 8v8"/></symbol><symbol id="i-game" viewBox="0 0 24 24"><path d="M7.5 8h9c2.3 0 3.4 1.4 3.8 3.4l.7 3.8c.4 2-1.9 3.1-3.2 1.7l-1.6-1.7H7.8l-1.6 1.7c-1.3 1.4-3.6.3-3.2-1.7l.7-3.8C4.1 9.4 5.2 8 7.5 8Z"/><path d="M7 11v4m-2-2h4m6-1h.01M17 14h.01"/></symbol><symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Zm6 13 .8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8L18 15Z"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol></svg>
+  <div class="shell">
+    <aside class="sidebar">
+      <a href="./" class="brand" aria-label="Pocket ana sayfa"><span class="brand-mark">p<span>.</span></span><span>pocket<span class="brand-dot">.</span></span></a>
+      <div class="side-label">MENÜ</div>
+      <nav class="side-nav" aria-label="Ana menü">
+        <button class="nav-item active" data-filter="Tümü"><svg><use href="#i-grid"/></svg>Keşfet</button>
+        <button class="nav-item" data-filter="Uygulamalar"><svg><use href="#i-apps"/></svg>Uygulamalar</button>
+        <button class="nav-item" data-filter="Oyunlar"><svg><use href="#i-game"/></svg>Oyunlar</button>
+        <button class="nav-item" data-filter="Koleksiyonlar"><svg><use href="#i-bookmark"/></svg>Koleksiyonlar</button>
+        <button class="nav-item" data-filter="Kaydedilenler"><svg><use href="#i-bookmark"/></svg>Kaydedilenler</button>
+      </nav>
+      <div class="side-label categories-label">KATEGORİLER</div>
+      <nav class="side-nav category-nav" aria-label="Kategoriler">
+        <button class="nav-item" data-filter="Yaşam"><span class="category-dot coral"></span>Yaşam</button>
+        <button class="nav-item" data-filter="Üretkenlik"><span class="category-dot lavender"></span>Üretkenlik</button>
+        <button class="nav-item" data-filter="Fotoğraf ve Video"><span class="category-dot yellow"></span>Fotoğraf ve Video</button>
+        <button class="nav-item" data-filter="Sağlık"><span class="category-dot green"></span>Sağlık</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="side-note-icon"><svg><use href="#i-spark"/></svg></div><strong>Bir sonraki favorini bul.</strong><p>Hayatına iyi gelecek küçük keşifler burada.</p><button class="text-link" id="side-discover">Keşfetmeye başla <span>↗</span></button></div>
+      <div class="sidebar-footer">İyi uygulamalar, iyi günler. <span>✳</span></div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <label class="search"><svg><use href="#i-search"/></svg><input id="search" aria-label="Uygulama ve oyun ara" type="search" placeholder="Uygulama, oyun ve daha fazlası" autocomplete="off"><span class="search-shortcut">⌘ K</span></label>
+        <div class="top-right"><a class="design-link" href="alternate.html">Alternatif tasarım <span>↗</span></a><span class="top-message">İlhamın cebinde olsun.</span><span class="top-divider"></span><div class="avatar" aria-label="Pocket">p.</div></div>
+      </header>
+      <div class="content" id="home-page">
+        <div class="page-heading"><div><div class="eyebrow"><span class="tiny-star">✳</span> POCKET'A HOŞ GELDİN</div><h1>Yeni favorini keşfet<span>.</span></h1><p>Her gününe biraz daha iyi gelecek uygulamalar.</p></div><div class="heading-date"><span>İYİ Kİ BURADASIN</span><strong>Keşfetmek güzel şey.</strong></div></div>
+        <div class="tabs" role="group" aria-label="Uygulama sıralaması"><button class="tab active" data-sort="featured" aria-pressed="true">Sana özel</button><button class="tab" data-sort="popular" aria-pressed="false">En popüler</button><button class="tab" data-sort="new" aria-pressed="false">Yeni çıkanlar</button></div>
+        <section class="hero" aria-label="Haftanın seçimi">
+          <div class="hero-copy"><div class="hero-kicker"><span></span> HAFTANIN SEÇİMİ</div><h2>Biraz yavaşla,<br>anı yakala.</h2><p>Doğaya açılmak, kendine dönmek ve yeni rotalar keşfetmek için küçük bir hatırlatma.</p><button class="hero-button" data-app="roam">Uygulamayı keşfet <svg><use href="#i-arrow"/></svg></button><div class="hero-pagination"><span class="long"></span><small>POCKET EDİTÖRLERİNDEN</small></div></div>
+          <div class="hero-image"><div class="hero-image-shade"></div><div class="photo-caption">DAHA FAZLA DIŞARIDA <span>↗</span></div><div class="hero-app"><div class="app-icon roam-icon"><span>◒</span></div><div><strong>roam</strong><small>Biraz dışarı çık.</small></div><span class="hero-rating">★ 4.9</span></div></div>
+        </section>
+        <section class="app-section" id="apps-section"><div class="section-heading"><div><div class="section-kicker">KÜÇÜK KEŞİFLER, BÜYÜK FİKİRLER</div><h2 id="section-title">Senin için seçtik <span>✳</span></h2><p id="section-description">Bakmadan geçme, seveceğin bir şeyler var.</p></div><button id="show-all" class="all-link">Tümünü gör <svg><use href="#i-arrow"/></svg></button></div><div class="app-grid" id="app-grid"></div><div class="empty-state" id="empty-state" hidden><strong>Burada henüz bir şey yok.</strong><p>Farklı bir kelime ya da kategori deneyebilirsin.</p><button id="clear-filter">Tümünü göster</button></div></section>
+        <section class="home-collections"><div class="section-heading"><div><div class="section-kicker">BİRLİKTE DAHA GÜZEL</div><h2>Bir ruh hali seç <span>✳</span></h2><p>Her an için küçük bir seçki.</p></div><button class="all-link" id="all-collections">Tüm seçkiler <svg><use href="#i-arrow"/></svg></button></div><div class="collections-grid" id="home-collections-grid"></div></section>
+        <section class="bottom-feature"><div class="bottom-icon">✳</div><div><span>POCKET KOLEKSİYONLARI</span><h3>İyi hissettiren küçük şeyler.</h3><p>Günlük rutinine biraz alan açan uygulamalarla tanış.</p></div><button id="collection-button">Koleksiyonu keşfet <svg><use href="#i-arrow"/></svg></button></section>
+        <footer><span>© 2026 pocket. İyi ki keşfetmişiz.</span><span>Özenle seçildi <b>✳</b></span></footer>
+      </div>
+      <section class="browse-page" id="browse-page" hidden></section>
+      <section class="detail-page" id="detail-page" hidden></section>
+    </main>
+  </div>
+</body>
+</html>
